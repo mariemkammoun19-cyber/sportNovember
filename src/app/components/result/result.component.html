@@ -1,0 +1,31 @@
+<div class="container">
+    <div class="row">
+        <div class="col-lg-12 margin-top">
+            <div class="d-flex team-vs">
+                <span class="score">
+                    <span [ngStyle]="{color:scoreColor(obj.scoreone,obj.scoretwo)}">{{obj.scoreone}}</span>
+                    <span>-</span>
+                    <span [ngStyle]="{color:scoreColor(obj.scoretwo,obj.scoreone)}">{{obj.scoretwo}}</span>
+                </span>
+                <div class="team-1 w-50">
+                    <div class="team-details w-100 text-center">
+                        <img src="images/logo_1.png" alt="Image" class="img-fluid">
+                        <h3 [ngClass]="{win:obj.scoreone>obj.scoretwo,
+                            loss : obj.scoreone<obj.scoretwo,
+                            draw : obj.scoreone==obj.scoretwo
+                        }">{{obj.teamone}}</h3><span>{{scoreResult(obj.scoreone,obj.scoretwo)}}</span>
+                    </div>
+                </div>
+                <div class="team-2 w-50">
+                    <div class="team-details w-100 text-center">
+                        <img src="images/logo_2.png" alt="Image" class="img-fluid">
+                        <h3 [ngClass]="{win:obj.scoretwo>obj.scoreone,
+                            loss : obj.scoretwo<obj.scoreone,
+                            draw : obj.scoreone==obj.scoretwo
+                        }">{{obj.teamtwo}}</h3><span>{{scoreResult(obj.scoretwo,obj.scoreone)}}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
